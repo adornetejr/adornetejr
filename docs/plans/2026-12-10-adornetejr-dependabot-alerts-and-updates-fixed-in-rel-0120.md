@@ -40,7 +40,7 @@ Alerts were read at plan start and again right before writing (`gh api repos/ado
 - **Independência de bridge (NFR-025):** não toca bridge
 
 ## Standards
-- **RFC:** rfc-123 (Dependabot cooldown and grouping; the new `dependabot.yml` follows its shape, interval `weekly` as the founder's brief asks, `cooldown` keeps security PRs immediate)
+- **RFC:** rfc-123 (Dependabot cooldown and grouping; the new `dependabot.yml` follows its shape, interval `monthly` as RFC-123 sets, `cooldown` keeps security PRs immediate)
 - **FR:** none: dependency hygiene, no business rule
 - **NFR:** none: no new quality attribute
 
@@ -75,7 +75,7 @@ One commit per ecosystem on the release branch, pushed after each (no test suite
 6. Commit `ci: checkout and setup-node pins to v7 in adornetejr (REL-0120)`, push.
 
 ### Milestone 3 — Dependabot configuration
-7. Add `.github/dependabot.yml` (ecosystems the repo really has: pip `/`, github-actions `/`; weekly; target branch `dev`; cooldown and `minor-and-patch` group as in `mexp/mexp-dashboard/.github/dependabot.yml` on origin/dev).
+7. Add `.github/dependabot.yml` (ecosystems the repo really has: pip `/`, github-actions `/`; monthly; target branch `dev`; cooldown and `minor-and-patch` group as in `mexp/mexp-dashboard/.github/dependabot.yml` on origin/dev).
 8. Commit `ci: add dependabot.yml to adornetejr (REL-0120)`, push.
 
 No Pages deploy involved.
@@ -88,7 +88,7 @@ updates:
     directory: "/"
     target-branch: "dev"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     open-pull-requests-limit: 10
     cooldown:
       default-days: 14
@@ -102,7 +102,7 @@ updates:
     directory: "/"
     target-branch: "dev"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     cooldown:
       default-days: 14
 ```
