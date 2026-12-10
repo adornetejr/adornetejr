@@ -1,8 +1,8 @@
-# Plan: 2026-12-10-adornetejr-dependabot-alerts-and-updates-fixed-in-rel-0120
+# Plan: 2026-12-10-adornetejr-dependabot-alerts-and-updates-fixed-in-rel-0132
 
 **Date:** 2026-12-10
 **Agent:** coder
-**Branch:** release/2026-12-10-REL-0120-dependabot-bumps-all-repos (cut from dev; docs of this plan ride dev)
+**Branch:** release/2026-12-10-REL-0132-dependabot-bumps-all-repos (cut from dev; docs of this plan ride dev)
 **Repo:** personal/adornetejr
 **Priority:** medium
 **Effort:** low
@@ -10,7 +10,7 @@
 **Flow:** none, dependency hygiene; no FR flow or screen changes
 **Need:** founder 2026-12-10: "i want a release that will ingest all dependabot prs for all repos and fix all these proposed bumps"; "this releasse must fix all bumps and also all fixing version recomendatios due to cve's"; on CI pins: "update the pin, the pin is to help standardize".
 **Approved:** founder 2026-12-10: "i want a release that will ingest all dependabot prs for all repos and fix all these proposed bumps"; "this releasse must fix all bumps and also all fixing version recomendatios due to cve's"; "update the pin, the pin is to help standardize".
-**Release:** REL-0120
+**Release:** REL-0132
 **Layers:** rfc-123
 **Unblocks:** keeps the dependency baseline current and free of known CVEs (founder named every repo 2026-12-10)
 **Premise:** none
@@ -68,15 +68,15 @@ One commit per ecosystem on the release branch, pushed after each (no test suite
 1. Re-read alerts (command in the Objective) and add any new package to the table.
 2. Edit `requirements.txt`: direct rows get the new range; transitive rows get the parent bump or an `overrides` entry. Regenerate the lockfile in Docker with the command above (never on the macOS host).
 3. Run the checks named in the table rows marked "after a check" and "take and fix what breaks" in Docker (`python -m pip install -r requirements.txt && python -c "import requests, yaml, InquirerPy"` in a `python:3.12` container (the workflow's version)); a bump that breaks the build is reverted alone (failure suite) and its alert stays open with the reason.
-4. Commit `deps(pip): fix Dependabot alerts of adornetejr (REL-0120)` with the plan trailer, push.
+4. Commit `deps(pip): fix Dependabot alerts of adornetejr (REL-0132)` with the plan trailer, push.
 
 ### Milestone 2 — github-actions
 5. Move every `actions/checkout@v6` and `actions/setup-node@v6` in the pin table to `@v7`; node-version stays `'24'`. 
-6. Commit `ci: checkout and setup-node pins to v7 in adornetejr (REL-0120)`, push.
+6. Commit `ci: checkout and setup-node pins to v7 in adornetejr (REL-0132)`, push.
 
 ### Milestone 3 — Dependabot configuration
 7. Add `.github/dependabot.yml` (ecosystems the repo really has: pip `/`, github-actions `/`; monthly; target branch `dev`; cooldown and `minor-and-patch` group as in `mexp/mexp-dashboard/.github/dependabot.yml` on origin/dev).
-8. Commit `ci: add dependabot.yml to adornetejr (REL-0120)`, push.
+8. Commit `ci: add dependabot.yml to adornetejr (REL-0132)`, push.
 
 No Pages deploy involved.
 
@@ -136,7 +136,7 @@ nenhum (dependencies only; the `generate-profile.yml` runs on its own schedule a
 ## Out of Scope
 - Any source, content, design or copy change; the UI that renders differently after a bump is reported only.
 - Changing `pyyaml` or `InquirerPy` pins (no alert, no proposed bump).
-- The `mexp` repos (their own REL-0120 plans) and `mexp-bridge-whatsapp` v1 (decommissioned) and anything under `external/`.
+- The `mexp` repos (their own REL-0132 plans) and `mexp-bridge-whatsapp` v1 (decommissioned) and anything under `external/`.
 
 ## Rollback
 - Milestone 1: `git revert <sha of the pip commit>` restores manifests and lockfile; re-run the Docker build.
@@ -150,4 +150,4 @@ nenhum (dependencies only; the `generate-profile.yml` runs on its own schedule a
 ## Ship Checklist (antes de mover este plano pra `docs/history/`)
 - [ ] Standards: rfc-123 still describes the Dependabot shape used (re-read its current text before the move).
 - [ ] No drift in `docs/design/` caused by the bumps.
-- [ ] `grep -rn "2026-12-10-adornetejr-dependabot-alerts-and-updates-fixed-in-rel-0120"` in the repo and `mexp/docs/releases/REL-0120-*` shows no line still calling the plan open.
+- [ ] `grep -rn "2026-12-10-adornetejr-dependabot-alerts-and-updates-fixed-in-rel-0132"` in the repo and `mexp/docs/releases/REL-0132-*` shows no line still calling the plan open.
