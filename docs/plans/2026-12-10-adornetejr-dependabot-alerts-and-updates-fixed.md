@@ -6,7 +6,8 @@
 **Repo:** personal/adornetejr
 **Priority:** medium
 **Effort:** low
-**Class:** T2
+**Class:** T5 parked (Blocker)
+**Blocker:** PARKED: not RENAVE (founder 2026-12-13, "tudo renave vem primeiro", "apenas renave e core api + ui para ajudar no fluxo de renave", "se nao for renave coloque um parked"); was T2
 **Flow:** none, dependency hygiene; no FR flow or screen changes
 **Need:** founder 2026-12-10: "i want a release that will ingest all dependabot prs for all repos and fix all these proposed bumps"; "this releasse must fix all bumps and also all fixing version recomendatios due to cve's"; on CI pins: "update the pin, the pin is to help standardize".
 **Approved:** founder 2026-12-10: "i want a release that will ingest all dependabot prs for all repos and fix all these proposed bumps"; "this releasse must fix all bumps and also all fixing version recomendatios due to cve's"; "update the pin, the pin is to help standardize".
