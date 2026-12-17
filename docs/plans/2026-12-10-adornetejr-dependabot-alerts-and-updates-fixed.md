@@ -1,6 +1,7 @@
 # Plan: 2026-12-10-adornetejr-dependabot-alerts-and-updates-fixed-in-rel-0132
 
 **Date:** 2026-12-10
+**Supervision:** unsupervised (by rule 2026-12-17, confirm when it starts)
 **Agent:** coder
 **Branch:** release/2026-12-10-REL-0131-dependabot-bumps-all-repos (cut from dev; docs of this plan ride dev)
 **Repo:** personal/adornetejr
