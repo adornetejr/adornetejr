@@ -140,6 +140,9 @@ nenhum (dependencies only; the `generate-profile.yml` runs on its own schedule a
 - Changing `pyyaml` or `InquirerPy` pins (no alert, no proposed bump).
 - The `mexp` repos (their own REL-0131 plans) and `mexp-bridge-whatsapp` v1 (decommissioned) and anything under `external/`.
 
+## Refinement 2026-12-24
+First step: re-read the open pull requests and alerts of the repository (the table above is from 2026-12-10). One repository per subagent, in slices of at most 1 h (packages and lock file; then workflows). A major that removes no CVE stays out with the reason written here (assumes question 7); a database image is never bumped. No browser step in the middle: the proof is the build and Verify at the release cut; the page look is the founder's review at the end and stays as a live check. No screen is changed on purpose and no API counterpart is needed.
+
 ## Rollback
 - Milestone 1: `git revert <sha of the pip commit>` restores manifests and lockfile; re-run the Docker build.
 - Milestone 2: `git revert <sha of the pins commit>` restores `@v6` pins.
