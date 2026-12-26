@@ -16,7 +16,7 @@
 **Layers:** rfc-123
 **Unblocks:** keeps the dependency baseline current and free of known CVEs (founder named every repo 2026-12-10)
 **Premise:** none
-**Status:** open, written 2026-12-10 from the 1 open Dependabot alerts read the same day; nothing implemented yet
+**Status:** 2026-12-26 check: PARTIAL: requirements.txt has requests==2.33.0 (target met); workflow still actions/checkout@v6 and no .github/dependabot.yml.
 **Module:** none, dependencies only
 
 ## Scope
