@@ -156,3 +156,5 @@ First step: re-read the open pull requests and alerts of the repository (the tab
 - [ ] Standards: rfc-123 still describes the Dependabot shape used (re-read its current text before the move).
 - [ ] No drift in `docs/design/` caused by the bumps.
 - [ ] `grep -rn "2026-12-10-adornetejr-dependabot-alerts-and-updates-fixed-in-rel-0132"` in the repo and `mexp/docs/releases/REL-0131-*` shows no line still calling the plan open.
+
+Added 2026-12-27 (founder, relayed by the orchestrator thread, 10:14): this dependency work is its own dedicated release (Dependabot, CVE and version bumps) and is done when there is time; documents only now, no upgrade is implemented. Open Dependabot alerts today in this repository: none open.
